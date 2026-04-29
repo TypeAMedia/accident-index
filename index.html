@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"
+  />
+  <link rel="stylesheet" href="./main.css" />
+  <title>Accident Index</title>
+</head>
+
+<body>
+  <div class="main-container">
+    <div class="header">
+      <img class="logo" src="./images/logo.svg" alt="logo" />
+      <div class="heading">Accident Index </div>
+      <div class="desc"> We analysed locations across the UK to identify the areas where accidents are most likely to
+        occur.</div>
+    </div>
+    <div class="map-wrapper">
+      <div class="map-controls">
+        <label for="region-select" class="sr-only">Select region</label>
+        <select id="region-select">
+          <option value="all">Select region</option>
+        </select>
+      </div>
+      <div id="map"></div>
+      <div id="map-tooltip" class="map-tooltip" aria-hidden="true"></div>
+      <div class="map-legend" aria-hidden="true">
+        <div class="map-legend-label top">Most accidents</div>
+        <div id="legend-scale" class="legend-scale"></div>
+        <div class="map-legend-label bottom">Least accidents</div>
+      </div>
+      <div class="map-zoom-controls" aria-label="Map zoom controls">
+        <button id="zoom-in-btn" class="zoom-btn zoom-in" type="button" aria-label="Zoom in"></button>
+        <button id="zoom-out-btn" class="zoom-btn zoom-out" type="button" aria-label="Zoom out"></button>
+      </div>
+    </div>
+    <section class="table-section" aria-labelledby="rankings-title">
+      <!-- <h2 id="rankings-title" class="section-title">Location Rankings</h2> -->
+      <div id="table-container"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="./js/main.js"> </script>
+</body>
+
+</html>

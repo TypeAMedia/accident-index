@@ -15,6 +15,7 @@ let sortState = { key: "OVERALL RANK", direction: "asc" };
 let zoomButtonsBound = false;
 let activeSvg = null;
 let activeZoomBehavior = null;
+const initialMapScale = 1.10;
 
 const accidentColors = [
   "#A41336",
@@ -391,6 +392,7 @@ function renderAdministrativeMap(geojson, rows) {
     });
 
   svg.call(zoomBehavior);
+  svg.call(zoomBehavior.scaleTo, initialMapScale);
   activeSvg = svg;
   activeZoomBehavior = zoomBehavior;
 }

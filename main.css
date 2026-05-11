@@ -1,4 +1,25 @@
 :root {
+  --font-body: "Century Gothic", Arial, sans-serif;
+  --font-heading: "Balboa Condensed", "Century Gothic", Arial, sans-serif;
+}
+
+@font-face {
+  font-family: "Balboa Condensed";
+  src: url("./images/fonts/fonnts.com-Balboa_Condensed.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Century Gothic";
+  src: url("./images/fonts/centurygothic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
   --red: #a41336;
   --orange: #f88807;
   --table-border: #D8D5D5;
@@ -14,7 +35,8 @@ html,
 body {
   margin: 0;
   height: 100%;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: weight;
 }
 
 .main-container {
@@ -41,6 +63,7 @@ body {
   font-size: 60px;
   margin-top: 10px;
   text-align: center;
+  font-family: var(--font-heading);
 }
 
 .desc {
@@ -417,6 +440,22 @@ body {
 #table-container {
   max-height: 580px;
   overflow-y: auto;
+  position: relative;
+}
+
+.rankings-table th:first-child,
+.rankings-table td:first-child {
+  width: 8px;
+  padding: 0;
+}
+
+.rankings-table th:first-child {
+  cursor: default;
+}
+
+.rankings-table td.row-color-cell {
+  border-left: 0;
+  border-right: 0;
 }
 
 .section-title {
@@ -431,6 +470,11 @@ body {
   border-collapse: collapse;
   min-width: 920px;
 }
+
+.region-city {
+  font-weight: 700;
+}
+
 
 .rankings-table th,
 .rankings-table td {
@@ -476,7 +520,16 @@ body {
   background: #ffdcb5;
 }
 
-.rankings-table tbody td:first-child {
+/* First column is the color strip; Rank is column 2 */
+.rankings-table tbody td:nth-child(2) {
   color: var(--red);
+  font-weight: 700;
+}
+
+.rankings-table td strong {
+  font-weight: 700;
+}
+
+.rankings-table td .region-city {
   font-weight: 700;
 }

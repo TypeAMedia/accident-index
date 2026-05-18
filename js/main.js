@@ -323,7 +323,7 @@ function renderRankingsTable(rows, currentSortState) {
         return ""
       }
       if (column.label === "Region") {
-        return `<span class="region-city">${row.CITY}</span> <span class="region-region">${row.REGION}</span>`;
+        return `<span class="region-city">${row.CITY},</span> <span class="region-region">${row.REGION}</span>`;
       }
       return column.formatter ? column.formatter(rawValue || row) : rawValue
     })
